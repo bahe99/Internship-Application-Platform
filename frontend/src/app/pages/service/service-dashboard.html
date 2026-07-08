@@ -1,0 +1,35 @@
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>BNA Stages</h3>
+      <span class="role-tag">RESPONSABLE SERVICE</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a routerLink="/service/dashboard" class="nav-item active">🏠 Tableau de bord</a>
+      <a routerLink="/service/candidatures" class="nav-item">📋 Candidatures affectées</a>
+      <a routerLink="/profile" class="nav-item">👤 Mon profil</a>
+    </nav>
+    <button class="logout-btn" (click)="logout()">🚪 Déconnexion</button>
+  </aside>
+
+  <main class="main-content">
+    <div class="welcome-card">
+      <h1>Bienvenue, {{ user?.prenom }} {{ user?.nom }} 👋</h1>
+      <p>Espace <strong>Responsable de Service</strong> — Affectation des stagiaires</p>
+    </div>
+    <div class="cards-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📋</div>
+        <h3>Candidatures affectées</h3>
+        <p>Affecter les candidats à un encadrant de votre service</p>
+        <a routerLink="/service/candidatures" class="btn-card">Gérer</a>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">👤</div>
+        <h3>Mon profil</h3>
+        <p>Gérer vos informations personnelles</p>
+        <a routerLink="/profile" class="btn-card">Voir</a>
+      </div>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,35 @@
+.dashboard-layout { display: flex; min-height: 100vh; background: #f5f7fb; }
+.sidebar {
+  width: 240px; background: #1b4332; color: white; position: fixed; height: 100vh; display: flex; flex-direction: column;
+  .sidebar-header { padding: 24px 20px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    h3 { margin: 0 0 4px; } .role-tag { background: #52b788; color: white; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; } }
+  .sidebar-nav { flex: 1; padding: 16px 0;
+    .nav-item { display: block; padding: 12px 20px; color: rgba(255,255,255,0.8); text-decoration: none; font-size: 14px;
+      &:hover, &.active { background: rgba(255,255,255,0.1); color: white; } } }
+  .logout-btn { margin: 16px; padding: 10px; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; cursor: pointer; font-size: 14px; }
+}
+.main-content { margin-left: 240px; flex: 1; padding: 32px; }
+.page-title { color: #1b4332; margin: 0 0 24px; font-size: 26px; }
+.loading { color: #666; padding: 20px; }
+.error-msg { background: #ffebee; color: #c62828; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; }
+
+.table-card {
+  background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); overflow: hidden;
+  table { width: 100%; border-collapse: collapse;
+    th { background: #f8f9fa; padding: 14px 16px; text-align: left; font-size: 13px; color: #666; font-weight: 600; border-bottom: 1px solid #e0e0e0; }
+    td { padding: 14px 16px; font-size: 14px; border-bottom: 1px solid #f0f0f0; color: #333; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f9f9f9; }
+  }
+}
+
+.role-badge {
+  padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+  &.role-candidat { background: #e3f2fd; color: #1565c0; }
+  &.role-rh { background: #e8f5e9; color: #1b5e20; }
+  &.role-responsable_service { background: #fff3e0; color: #bf360c; }
+  &.role-encadrant { background: #f3e5f5; color: #4a148c; }
+}
+
+.btn-toggle { padding: 6px 14px; background: #f5f5f5; border: 1px solid #ddd; border-radius: 6px; cursor: pointer; font-size: 13px;
+  &:hover { background: #eeeeee; } }

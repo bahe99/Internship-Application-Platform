@@ -1,0 +1,26 @@
+.dashboard-layout { display: flex; min-height: 100vh; background: #f5f7fb; }
+.sidebar {
+  width: 240px; background: #1b4332; color: white;
+  position: fixed; height: 100vh; display: flex; flex-direction: column;
+  .sidebar-header { padding: 24px 20px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    h3 { margin: 0 0 4px; font-size: 18px; }
+    .role-tag { background: #52b788; color: white; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+  }
+  .sidebar-nav { flex: 1; padding: 16px 0;
+    .nav-item { display: block; padding: 12px 20px; color: rgba(255,255,255,0.8); text-decoration: none; font-size: 14px;
+      &:hover, &.active { background: rgba(255,255,255,0.1); color: white; } }
+  }
+  .logout-btn { margin: 16px; padding: 10px; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; cursor: pointer; font-size: 14px;
+    &:hover { background: rgba(255,255,255,0.2); } }
+}
+.main-content { margin-left: 240px; flex: 1; padding: 32px; }
+.welcome-card { background: white; border-radius: 12px; padding: 28px 32px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  h1 { margin: 0 0 8px; color: #1b4332; font-size: 24px; } p { margin: 0; color: #666; } }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.stat-card { background: white; border-radius: 12px; padding: 28px 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); text-align: center;
+  .stat-icon { font-size: 40px; margin-bottom: 12px; }
+  h3 { margin: 0 0 8px; color: #1b4332; font-size: 15px; }
+  .stat-desc { color: #666; font-size: 13px; margin: 0 0 20px; }
+}
+.btn-card { display: inline-block; padding: 9px 22px; background: #1b4332; color: white; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600;
+  &:hover { background: #52b788; } }

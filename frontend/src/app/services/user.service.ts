@@ -1,0 +1,31 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { UserDto } from '../models/user.model';
+
+@Injectable({ providedIn: 'root' })
+export class UserService {
+  private apiUrl = 'http://localhost:8081/api/users';
+
+  constructor(private http: HttpClient) {}
+
+  getMyProfile(): Observable<UserDto> {
+    return this.http.get<UserDto>(`${this.apiUrl}/me`);
+  }
+
+  updateMyProfile(data: { nom: string; prenom: string; telephone?: string }): Observable<UserDto> {
+    return this.http.put<UserDto>(`${this.apiUrl}/me`, data);
+  }
+
+  changePassword(oldPassword: string, newPassword: string): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}/me/password`, { oldPassword, newPassword });
+  }
+
+  getAllUsers(): Observable<UserDto[]> {
+    return this.http.get<UserDto[]>(this.apiUrl);
+  }
+
+  toggleUserStatus(userId: number): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}/${userId}/toggle-status`, {});
+  }
+}

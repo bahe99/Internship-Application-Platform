@@ -1,0 +1,52 @@
+<div class="dashboard-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>BNA Stages</h3>
+    </div>
+    <nav class="sidebar-nav">
+      <a routerLink="/dashboard" class="nav-item active">
+        <span class="icon">🏠</span> Tableau de bord
+      </a>
+      <a routerLink="/profile" class="nav-item">
+        <span class="icon">👤</span> Mon profil
+      </a>
+      <a *ngIf="user?.role === 'CANDIDAT'" routerLink="/candidature" class="nav-item">
+        <span class="icon">📄</span> Ma candidature
+      </a>
+      <a *ngIf="user?.role === 'RH'" routerLink="/rh/candidatures" class="nav-item">
+        <span class="icon">📋</span> Candidatures
+      </a>
+    </nav>
+    <button class="logout-btn" (click)="logout()">🚪 Déconnexion</button>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <div class="welcome-card">
+      <h1>Bienvenue, {{ user?.prenom }} {{ user?.nom }} 👋</h1>
+      <p>Vous êtes connecté en tant que <strong>{{ user?.role }}</strong></p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card" *ngIf="user?.role === 'CANDIDAT'">
+        <div class="card-icon">📝</div>
+        <h3>Déposer une candidature</h3>
+        <p>Soumettez votre CV et lettre de motivation</p>
+        <a routerLink="/candidature" class="btn-card">Commencer</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">👤</div>
+        <h3>Mon profil</h3>
+        <p>Gérer vos informations personnelles</p>
+        <a routerLink="/profile" class="btn-card">Voir profil</a>
+      </div>
+      <div class="card" *ngIf="user?.role === 'RH'">
+        <div class="card-icon">📋</div>
+        <h3>Gérer les candidatures</h3>
+        <p>Valider, refuser ou affecter</p>
+        <a routerLink="/rh/candidatures" class="btn-card">Gérer</a>
+      </div>
+    </div>
+  </main>
+</div>

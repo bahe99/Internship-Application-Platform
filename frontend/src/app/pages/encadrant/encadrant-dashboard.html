@@ -1,0 +1,35 @@
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>BNA Stages</h3>
+      <span class="role-tag">ENCADRANT</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a routerLink="/encadrant/dashboard" class="nav-item active">🏠 Tableau de bord</a>
+      <a routerLink="/encadrant/stagiaires" class="nav-item">🎓 Mes stagiaires</a>
+      <a routerLink="/profile" class="nav-item">👤 Mon profil</a>
+    </nav>
+    <button class="logout-btn" (click)="logout()">🚪 Déconnexion</button>
+  </aside>
+
+  <main class="main-content">
+    <div class="welcome-card">
+      <h1>Bienvenue, {{ user?.prenom }} {{ user?.nom }} 👋</h1>
+      <p>Espace <strong>Encadrant</strong> — Suivi de vos stagiaires</p>
+    </div>
+    <div class="cards-grid">
+      <div class="stat-card">
+        <div class="stat-icon">🎓</div>
+        <h3>Mes stagiaires</h3>
+        <p>Consulter la liste des stagiaires qui vous sont affectés</p>
+        <a routerLink="/encadrant/stagiaires" class="btn-card">Voir</a>
+      </div>
+      <div class="stat-card">
+        <div class="card-icon">👤</div>
+        <h3>Mon profil</h3>
+        <p>Gérer vos informations personnelles</p>
+        <a routerLink="/profile" class="btn-card">Profil</a>
+      </div>
+    </div>
+  </main>
+</div>
