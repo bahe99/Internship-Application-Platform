@@ -30,7 +30,7 @@ export class RegisterComponent {
     if (this.form.invalid) return;
     this.loading = true;
     this.error = '';
-    this.authService.register({ ...this.form.value, role: 'CANDIDAT' }).subscribe({
+    this.authService.register(this.form.value).subscribe({
       next: () => { this.loading = false; this.router.navigate(['/dashboard']); },
       error: (err) => { this.loading = false; this.error = err.error?.error || 'Erreur d\'inscription'; }
     });

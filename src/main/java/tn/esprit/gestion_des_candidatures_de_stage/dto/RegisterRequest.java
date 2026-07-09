@@ -4,7 +4,6 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
-import tn.esprit.gestion_des_candidatures_de_stage.entity.Role;
 
 @Data
 public class RegisterRequest {
@@ -24,6 +23,4 @@ public class RegisterRequest {
     private String password;
 
     private String telephone;
-
-    private Role role; // CANDIDAT par défaut si null
 }

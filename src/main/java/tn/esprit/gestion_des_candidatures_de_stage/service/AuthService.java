@@ -27,15 +27,13 @@ public class AuthService {
             throw new RuntimeException("Un compte avec cet email existe déjà");
         }
 
-        Role role = (request.getRole() != null) ? request.getRole() : Role.CANDIDAT;
-
         User user = User.builder()
                 .nom(request.getNom())
                 .prenom(request.getPrenom())
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
                 .telephone(request.getTelephone())
-                .role(role)
+                .role(Role.CANDIDAT)
                 .enabled(true)
                 .build();
 

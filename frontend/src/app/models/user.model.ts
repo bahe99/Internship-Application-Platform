@@ -17,7 +17,6 @@ export interface RegisterRequest {
   email: string;
   password: string;
   telephone?: string;
-  role?: string;
 }
 
 export interface UserDto {
