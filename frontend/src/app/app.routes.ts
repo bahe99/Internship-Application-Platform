@@ -11,6 +11,7 @@ export const routes: Routes = [
 
   // Candidat
   { path: 'dashboard', loadComponent: () => import('./pages/dashboard/dashboard').then(m => m.DashboardComponent), canActivate: [authGuard, roleGuard(['CANDIDAT'])] },
+  { path: 'candidature', loadComponent: () => import('./pages/candidature/candidature').then(m => m.CandidatureComponent), canActivate: [authGuard, roleGuard(['CANDIDAT'])] },
 
   // RH
   { path: 'rh/dashboard', loadComponent: () => import('./pages/rh/rh-dashboard').then(m => m.RhDashboardComponent), canActivate: [authGuard, roleGuard(['RH'])] },

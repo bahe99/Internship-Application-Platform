@@ -1,0 +1,102 @@
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header"><h3>BNA Stages</h3></div>
+    <nav class="sidebar-nav">
+      <a routerLink="/dashboard" class="nav-item">🏠 Tableau de bord</a>
+      <a routerLink="/profile" class="nav-item">👤 Mon profil</a>
+      <a routerLink="/candidature" class="nav-item active">📄 Ma candidature</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <h1 class="page-title">Ma Candidature</h1>
+
+    <div class="card" *ngIf="loadingInitial">
+      Chargement...
+    </div>
+
+    <div class="error-msg" *ngIf="!loadingInitial && error">{{ error }}</div>
+
+    <!-- Vue résumé : candidature déjà déposée -->
+    <div class="card summary-card" *ngIf="!loadingInitial && candidature">
+      <div class="summary-header">
+        <h3>Candidature déposée</h3>
+        <span class="status-badge" [class]="'status-' + candidature.statut">
+          {{ statutLabels[candidature.statut] || candidature.statut }}
+        </span>
+      </div>
+
+      <div class="info-row"><span class="info-label">Type de stage</span><span>{{ typeStageLabels[candidature.typeStage] || candidature.typeStage }}</span></div>
+      <div class="info-row"><span class="info-label">Établissement</span><span>{{ candidature.etablissement }}</span></div>
+      <div class="info-row"><span class="info-label">Spécialité</span><span>{{ candidature.specialite }}</span></div>
+      <div class="info-row"><span class="info-label">Niveau d'études</span><span>{{ candidature.niveauEtudes }}</span></div>
+      <div class="info-row"><span class="info-label">Période souhaitée</span><span>{{ candidature.dateDebutSouhaitee }} → {{ candidature.dateFinSouhaitee }}</span></div>
+      <div class="info-row"><span class="info-label">CV</span><span>{{ candidature.nomFichierCv }}</span></div>
+      <div class="info-row" *ngIf="candidature.nomFichierLettreMotivation"><span class="info-label">Lettre de motivation</span><span>{{ candidature.nomFichierLettreMotivation }}</span></div>
+      <div class="info-row"><span class="info-label">Déposée le</span><span>{{ candidature.dateSoumission | date:'dd/MM/yyyy HH:mm' }}</span></div>
+    </div>
+
+    <!-- Formulaire de dépôt -->
+    <div class="card form-card" *ngIf="!loadingInitial && !candidature">
+      <h3>Déposer ma candidature de stage</h3>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Établissement</label>
+            <input type="text" formControlName="etablissement" placeholder="Votre établissement" />
+          </div>
+          <div class="form-group">
+            <label>Spécialité</label>
+            <input type="text" formControlName="specialite" placeholder="Ex: Informatique" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Niveau d'études</label>
+            <input type="text" formControlName="niveauEtudes" placeholder="Ex: 3ème année licence" />
+          </div>
+          <div class="form-group">
+            <label>Type de stage</label>
+            <select formControlName="typeStage">
+              <option value="" disabled>-- Choisir --</option>
+              <option value="PFE">Stage PFE (fin d'études)</option>
+              <option value="ETE">Stage d'été</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date de début souhaitée</label>
+            <input type="date" formControlName="dateDebutSouhaitee" />
+          </div>
+          <div class="form-group">
+            <label>Date de fin souhaitée</label>
+            <input type="date" formControlName="dateFinSouhaitee" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>CV (PDF, obligatoire)</label>
+            <input type="file" accept="application/pdf" (change)="onCvSelected($event)" />
+            <span class="file-name" *ngIf="cvFile">{{ cvFile.name }}</span>
+          </div>
+          <div class="form-group">
+            <label>Lettre de motivation (PDF, optionnel)</label>
+            <input type="file" accept="application/pdf" (change)="onLettreSelected($event)" />
+            <span class="file-name" *ngIf="lettreFile">{{ lettreFile.name }}</span>
+          </div>
+        </div>
+
+        <div class="error-msg" *ngIf="fileError">{{ fileError }}</div>
+        <div class="error-msg" *ngIf="error">{{ error }}</div>
+
+        <button type="submit" [disabled]="submitting" class="btn-primary">
+          {{ submitting ? 'Envoi en cours...' : 'Déposer ma candidature' }}
+        </button>
+      </form>
+    </div>
+  </main>
+</div>
