@@ -6,6 +6,8 @@ import org.springframework.web.multipart.MultipartFile;
 import tn.esprit.gestion_des_candidatures_de_stage.dto.CandidatureDto;
 import tn.esprit.gestion_des_candidatures_de_stage.dto.CandidatureRequest;
 import tn.esprit.gestion_des_candidatures_de_stage.entity.Candidature;
+import tn.esprit.gestion_des_candidatures_de_stage.entity.NiveauEtudes;
+import tn.esprit.gestion_des_candidatures_de_stage.entity.Specialite;
 import tn.esprit.gestion_des_candidatures_de_stage.entity.StatutCandidature;
 import tn.esprit.gestion_des_candidatures_de_stage.entity.TypeStage;
 import tn.esprit.gestion_des_candidatures_de_stage.entity.User;
@@ -42,6 +44,20 @@ public class CandidatureService {
             throw new RuntimeException("Type de stage invalide");
         }
 
+        NiveauEtudes niveauEtudes;
+        try {
+            niveauEtudes = NiveauEtudes.valueOf(request.getNiveauEtudes());
+        } catch (IllegalArgumentException e) {
+            throw new RuntimeException("Niveau d'études invalide");
+        }
+
+        Specialite specialite;
+        try {
+            specialite = Specialite.valueOf(request.getSpecialite());
+        } catch (IllegalArgumentException e) {
+            throw new RuntimeException("Spécialité invalide");
+        }
+
         String cheminCv = fileStorageService.store(cv, "cv");
         String cheminLettreMotivation = null;
         String nomOriginalLettreMotivation = null;
@@ -53,8 +69,8 @@ public class CandidatureService {
         Candidature candidature = Candidature.builder()
                 .candidat(candidat)
                 .etablissement(request.getEtablissement())
-                .specialite(request.getSpecialite())
-                .niveauEtudes(request.getNiveauEtudes())
+                .specialite(specialite)
+                .niveauEtudes(niveauEtudes)
                 .typeStage(typeStage)
                 .dateDebutSouhaitee(request.getDateDebutSouhaitee())
                 .dateFinSouhaitee(request.getDateFinSouhaitee())
@@ -80,8 +96,8 @@ public class CandidatureService {
         return CandidatureDto.builder()
                 .id(candidature.getId())
                 .etablissement(candidature.getEtablissement())
-                .specialite(candidature.getSpecialite())
-                .niveauEtudes(candidature.getNiveauEtudes())
+                .specialite(candidature.getSpecialite().name())
+                .niveauEtudes(candidature.getNiveauEtudes().name())
                 .typeStage(candidature.getTypeStage().name())
                 .dateDebutSouhaitee(candidature.getDateDebutSouhaitee())
                 .dateFinSouhaitee(candidature.getDateFinSouhaitee())

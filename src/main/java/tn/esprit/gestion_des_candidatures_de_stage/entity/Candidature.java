@@ -22,11 +22,13 @@ public class Candidature {
     @Column(nullable = false)
     private String etablissement;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private String specialite;
+    private Specialite specialite;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private String niveauEtudes;
+    private NiveauEtudes niveauEtudes;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

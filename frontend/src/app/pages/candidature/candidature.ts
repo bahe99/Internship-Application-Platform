@@ -1,11 +1,27 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CandidatureService } from '../../services/candidature.service';
-import { CandidatureDto, TYPE_STAGE_LABELS, STATUT_LABELS } from '../../models/candidature.model';
+import {
+  CandidatureDto,
+  TYPE_STAGE_LABELS,
+  STATUT_LABELS,
+  NIVEAU_ETUDES_LABELS,
+  SPECIALITE_LABELS,
+  labelsToOptions
+} from '../../models/candidature.model';
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
+
+function dateRangeValidator(group: AbstractControl): ValidationErrors | null {
+  const debut = group.get('dateDebutSouhaitee')?.value;
+  const fin = group.get('dateFinSouhaitee')?.value;
+  if (debut && fin && fin <= debut) {
+    return { dateRangeInvalid: true };
+  }
+  return null;
+}
 
 @Component({
   selector: 'app-candidature',
@@ -28,6 +44,10 @@ export class CandidatureComponent implements OnInit {
 
   readonly typeStageLabels = TYPE_STAGE_LABELS;
   readonly statutLabels = STATUT_LABELS;
+  readonly niveauEtudesLabels = NIVEAU_ETUDES_LABELS;
+  readonly specialiteLabels = SPECIALITE_LABELS;
+  readonly niveauEtudesOptions = labelsToOptions(NIVEAU_ETUDES_LABELS);
+  readonly specialiteOptions = labelsToOptions(SPECIALITE_LABELS);
 
   constructor(private fb: FormBuilder, private candidatureService: CandidatureService) {
     this.form = this.fb.group({
@@ -37,7 +57,7 @@ export class CandidatureComponent implements OnInit {
       typeStage: ['', Validators.required],
       dateDebutSouhaitee: ['', Validators.required],
       dateFinSouhaitee: ['', Validators.required]
-    });
+    }, { validators: dateRangeValidator });
   }
 
   ngOnInit(): void {
