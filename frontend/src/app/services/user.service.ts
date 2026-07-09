@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { UserDto } from '../models/user.model';
+import { CreateStaffUserRequest, UserDto } from '../models/user.model';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
@@ -27,5 +27,9 @@ export class UserService {
 
   toggleUserStatus(userId: number): Observable<void> {
     return this.http.put<void>(`${this.apiUrl}/${userId}/toggle-status`, {});
+  }
+
+  createStaffUser(payload: CreateStaffUserRequest): Observable<UserDto> {
+    return this.http.post<UserDto>(`${this.apiUrl}/staff`, payload);
   }
 }

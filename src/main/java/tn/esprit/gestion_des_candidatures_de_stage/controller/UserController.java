@@ -6,7 +6,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.gestion_des_candidatures_de_stage.dto.CreateStaffUserRequest;
 import tn.esprit.gestion_des_candidatures_de_stage.dto.UpdateProfileRequest;
 import tn.esprit.gestion_des_candidatures_de_stage.dto.UserDto;
 import tn.esprit.gestion_des_candidatures_de_stage.service.UserService;
@@ -62,5 +64,12 @@ public class UserController {
     public ResponseEntity<Void> toggleUserStatus(@PathVariable Long id) {
         userService.toggleUserStatus(id);
         return ResponseEntity.noContent().build();
+    }
+
+    // RH uniquement - créer un compte staff (RH / Encadrant / Responsable Service)
+    @PostMapping("/staff")
+    @PreAuthorize("hasRole('RH')")
+    public ResponseEntity<UserDto> createStaffUser(@Valid @RequestBody CreateStaffUserRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(userService.createStaffUser(request));
     }
 }

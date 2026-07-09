@@ -19,9 +19,9 @@ public class DataSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        createUserIfNotExists("rh@bna.tn",       "Admin",       "RH",          Role.RH);
-        createUserIfNotExists("service@bna.tn",  "Responsable", "Service",     Role.RESPONSABLE_SERVICE);
-        createUserIfNotExists("encadrant@bna.tn","Mohamed",     "Encadrant",   Role.ENCADRANT);
+        createUserIfNotExists("kamel.rh@bna.tn",         "Trabelsi", "Kamel",   Role.RH);
+        createUserIfNotExists("ali.service@bna.tn",      "Bouazizi", "Ali",     Role.RESPONSABLE_SERVICE);
+        createUserIfNotExists("mohamed.encadrant@bna.tn","Gharbi",   "Mohamed", Role.ENCADRANT);
         log.info("✅ Données de test initialisées");
     }
 

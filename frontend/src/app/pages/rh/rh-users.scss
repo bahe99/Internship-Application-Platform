@@ -13,6 +13,33 @@
 .loading { color: #666; padding: 20px; }
 .error-msg { background: #ffebee; color: #c62828; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; }
 
+.card {
+  background: white; border-radius: 12px; padding: 24px 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  margin-bottom: 20px;
+  h3 { margin: 0 0 18px; color: #1b4332; font-size: 18px; }
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.form-group {
+  margin-bottom: 16px;
+  label { display: block; font-weight: 600; color: #333; margin-bottom: 6px; font-size: 14px; }
+  input, select {
+    width: 100%; padding: 10px 14px; border: 2px solid #e0e0e0; border-radius: 8px;
+    font-size: 14px; outline: none; box-sizing: border-box; background: white;
+    &:focus { border-color: #52b788; }
+  }
+}
+
+.success-msg { background: #e8f5e9; color: #2e7d32; padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; font-size: 14px; }
+
+.btn-primary {
+  padding: 10px 24px; background: #1b4332; color: white; border: none; border-radius: 8px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  &:hover:not(:disabled) { background: #143726; }
+  &:disabled { opacity: 0.7; cursor: not-allowed; }
+}
+
 .table-card {
   background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); overflow: hidden;
   table { width: 100%; border-collapse: collapse;

@@ -28,3 +28,10 @@ export interface UserDto {
   role: string;
   enabled?: boolean;
 }
+
+export interface CreateStaffUserRequest {
+  nom: string;
+  prenom: string;
+  password: string;
+  role: string;
+}
