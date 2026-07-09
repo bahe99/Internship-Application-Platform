@@ -1,48 +1,54 @@
-<div class="auth-container">
-  <div class="auth-card">
-    <div class="auth-header">
-      <h2>Inscription</h2>
-      <p>Créer votre compte candidat</p>
+<div class="auth-page">
+  <app-auth-branding [activeStep]="1"></app-auth-branding>
+
+  <div class="auth-form-panel">
+    <div class="auth-form-wrap">
+      <img class="mobile-logo" src="/images/logo-bna.png" alt="Banque Nationale Agricole" />
+
+      <div class="auth-header">
+        <h2>Inscription</h2>
+        <p>Créer votre compte candidat</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" formControlName="nom" placeholder="Votre nom" />
+            <span class="error" *ngIf="form.get('nom')?.touched && form.get('nom')?.invalid">Requis</span>
+          </div>
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" formControlName="prenom" placeholder="Votre prénom" />
+            <span class="error" *ngIf="form.get('prenom')?.touched && form.get('prenom')?.invalid">Requis</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" formControlName="email" placeholder="votre@email.com" />
+          <span class="error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">Email invalide</span>
+        </div>
+
+        <div class="form-group">
+          <label>Mot de passe</label>
+          <input type="password" formControlName="password" placeholder="Min. 6 caractères" />
+          <span class="error" *ngIf="form.get('password')?.touched && form.get('password')?.invalid">Min. 6 caractères</span>
+        </div>
+
+        <div class="form-group">
+          <label>Téléphone (optionnel)</label>
+          <input type="text" formControlName="telephone" placeholder="+216 XX XXX XXX" />
+        </div>
+
+        <div class="error-msg" *ngIf="error">{{ error }}</div>
+
+        <button type="submit" [disabled]="loading" class="btn-primary">
+          {{ loading ? 'Inscription...' : 'S\'inscrire' }}
+        </button>
+      </form>
+
+      <p class="auth-link">Déjà un compte ? <a routerLink="/login">Se connecter</a></p>
     </div>
-
-    <form [formGroup]="form" (ngSubmit)="onSubmit()">
-      <div class="form-row">
-        <div class="form-group">
-          <label>Nom</label>
-          <input type="text" formControlName="nom" placeholder="Votre nom" />
-          <span class="error" *ngIf="form.get('nom')?.touched && form.get('nom')?.invalid">Requis</span>
-        </div>
-        <div class="form-group">
-          <label>Prénom</label>
-          <input type="text" formControlName="prenom" placeholder="Votre prénom" />
-          <span class="error" *ngIf="form.get('prenom')?.touched && form.get('prenom')?.invalid">Requis</span>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Email</label>
-        <input type="email" formControlName="email" placeholder="votre@email.com" />
-        <span class="error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">Email invalide</span>
-      </div>
-
-      <div class="form-group">
-        <label>Mot de passe</label>
-        <input type="password" formControlName="password" placeholder="Min. 6 caractères" />
-        <span class="error" *ngIf="form.get('password')?.touched && form.get('password')?.invalid">Min. 6 caractères</span>
-      </div>
-
-      <div class="form-group">
-        <label>Téléphone (optionnel)</label>
-        <input type="text" formControlName="telephone" placeholder="+216 XX XXX XXX" />
-      </div>
-
-      <div class="error-msg" *ngIf="error">{{ error }}</div>
-
-      <button type="submit" [disabled]="loading" class="btn-primary">
-        {{ loading ? 'Inscription...' : 'S\'inscrire' }}
-      </button>
-    </form>
-
-    <p class="auth-link">Déjà un compte ? <a routerLink="/login">Se connecter</a></p>
   </div>
 </div>

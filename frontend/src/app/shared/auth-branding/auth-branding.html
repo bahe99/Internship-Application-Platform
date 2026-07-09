@@ -1,0 +1,24 @@
+<div class="branding-panel">
+  <div class="branding-content">
+    <div class="brand-logo">
+      <img src="/images/logo-bna.png" alt="Banque Nationale Agricole" />
+    </div>
+
+    <h1>Espace Stages BNA</h1>
+    <p class="tagline">Gérez votre candidature de stage à la Banque Nationale Agricole, de l'inscription à l'intégration.</p>
+
+    <ol class="flow-steps">
+      <li *ngFor="let step of steps; let i = index" [class.active]="i + 1 === activeStep">
+        <span class="step-index">{{ i + 1 }}</span>
+        <div class="step-text">
+          <strong>{{ step.title }}</strong>
+          <span>{{ step.description }}</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="branding-footer">
+    <span>&copy; {{ currentYear }} Banque Nationale Agricole</span>
+  </div>
+</div>
