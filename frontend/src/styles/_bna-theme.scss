@@ -1,0 +1,53 @@
+// Palette BNA centralisée — remplace les couleurs dupliquées en dur dans les .scss de pages.
+// Vert BNA : identité de marque utilisée sur le login/register et l'espace RH (cf. commits
+// "Redesign login/register pages with BNA branding"). Chaque autre dashboard (candidat,
+// service, encadrant) garde son propre accent existant, référencé ici pour éviter la
+// duplication de valeurs plutôt que pour être repeint.
+
+:root {
+  // Vert BNA (marque / RH)
+  --bna-green-darkest: #145c2c;
+  --bna-green-dark: #1b4332;
+  --bna-green-dark-alt: #14532d;
+  --bna-green-primary: #1f8a44;
+  --bna-green-primary-hover: #166b35;
+  --bna-green-mid: #35b25c;
+  --bna-green-light: #52b788;
+  --bna-green-darker-alt: #143726;
+
+  // Bleu candidat (dashboard / candidature / profil)
+  --candidat-blue-dark: #1a3c5e;
+  --candidat-blue-primary: #2e6da4;
+
+  // Accents dashboards métier
+  --service-orange-dark: #7b2d00;
+  --service-orange-primary: #ff7043;
+  --encadrant-purple-dark: #4a1942;
+  --encadrant-purple-primary: #c77dff;
+
+  // Neutres
+  --bg-app: #f5f7fb;
+  --bg-panel: #f4f6f5;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-muted: #6b7a72;
+  --text-strong: #2b332f;
+  --border-color: #e0e0e0;
+  --border-color-alt: #dde3e0;
+
+  // États sémantiques
+  --color-success: #2e7d32;
+  --color-success-bg: #e8f5e9;
+  --color-error: #c62828;
+  --color-error-alt: #e53935;
+  --color-error-bg: #ffebee;
+  --color-error-bg-alt: #fdecea;
+  --color-info: #1565c0;
+  --color-info-bg: #e3f2fd;
+  --color-warning: #f57f17;
+  --color-warning-bg: #fff8e1;
+}
+
+$bna-green-primary: #1f8a44;
+$bna-green-dark: #1b4332;
+$bna-green-light: #52b788;

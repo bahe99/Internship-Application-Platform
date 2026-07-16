@@ -3,10 +3,13 @@ package tn.esprit.gestion_des_candidatures_de_stage.service;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -48,5 +51,18 @@ public class FileStorageService {
             throw new RuntimeException("Erreur lors de l'enregistrement du fichier");
         }
         return sousDossier + "/" + filename;
+    }
+
+    public Resource loadAsResource(String cheminRelatif) {
+        try {
+            Path filePath = Path.of(uploadDir, cheminRelatif).normalize();
+            Resource resource = new UrlResource(filePath.toUri());
+            if (!resource.exists() || !resource.isReadable()) {
+                throw new RuntimeException("Fichier introuvable");
+            }
+            return resource;
+        } catch (MalformedURLException e) {
+            throw new RuntimeException("Fichier introuvable");
+        }
     }
 }

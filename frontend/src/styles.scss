@@ -1,3 +1,23 @@
+@use '@angular/material' as mat;
+@use './styles/theme-colors' as theme;
+@use 'primeicons/primeicons.css';
+@use './styles/bna-theme';
+
+@include mat.core();
+
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: theme.$primary-palette,
+      tertiary: theme.$tertiary-palette,
+    ),
+    typography: 'Segoe UI',
+    density: 0,
+  ));
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Segoe UI', sans-serif; background: #f5f7fb; color: #333; }
+body { font-family: 'Segoe UI', sans-serif; background: var(--bg-app); color: var(--text-primary); }
 a { text-decoration: none; }

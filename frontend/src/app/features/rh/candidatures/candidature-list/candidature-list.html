@@ -1,0 +1,104 @@
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>BNA Stages</h3>
+      <span class="role-tag">RH</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a routerLink="/rh/dashboard" class="nav-item">🏠 Tableau de bord</a>
+      <a routerLink="/rh/candidatures" class="nav-item active">📋 Candidatures</a>
+      <a routerLink="/rh/users" class="nav-item">👥 Utilisateurs</a>
+      <a routerLink="/profile" class="nav-item">👤 Mon profil</a>
+    </nav>
+    <button class="logout-btn" (click)="logout()">🚪 Déconnexion</button>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div class="header-left">
+        <button type="button" class="back-btn" routerLink="/rh/dashboard" aria-label="Retour au tableau de bord" title="Retour au tableau de bord">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+        <div>
+          <h1 class="page-title">Gestion des Candidatures</h1>
+          <p class="page-subtitle">Consultez, filtrez et traitez les candidatures de stage reçues</p>
+        </div>
+      </div>
+      <div class="view-toggle">
+        <button mat-stroked-button [color]="view === 'liste' ? 'primary' : undefined" (click)="view = 'liste'">
+          <mat-icon>table_rows</mat-icon> Liste
+        </button>
+        <button mat-stroked-button [color]="view === 'planning' ? 'primary' : undefined" (click)="view = 'planning'">
+          <mat-icon>view_timeline</mat-icon> Planning
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="loading">Chargement...</div>
+    <div *ngIf="error" class="error-msg">{{ error }}</div>
+
+    <div class="table-card" *ngIf="!loading && view === 'liste'">
+      <p-table [value]="candidatures" [paginator]="true" [rows]="10" dataKey="id"
+               [globalFilterFields]="['candidatNom','candidatPrenom','candidatEmail','etablissement']" #dt>
+        <ng-template pTemplate="caption">
+          <div class="table-caption">
+            <input type="text" class="search-input" placeholder="Rechercher un candidat, un établissement..."
+                   (input)="dt.filterGlobal($any($event.target).value, 'contains')" />
+          </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th pSortableColumn="candidatNom">Candidat <p-sortIcon field="candidatNom"></p-sortIcon></th>
+            <th pSortableColumn="etablissement">Établissement <p-sortIcon field="etablissement"></p-sortIcon></th>
+            <th>Spécialité</th>
+            <th>Type de stage</th>
+            <th>Période souhaitée</th>
+            <th pSortableColumn="statut">Statut <p-sortIcon field="statut"></p-sortIcon></th>
+            <th pSortableColumn="dateSoumission">Déposée le <p-sortIcon field="dateSoumission"></p-sortIcon></th>
+          </tr>
+          <tr>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th>
+              <p-columnFilter field="statut" matchMode="equals" [showMenu]="false">
+                <ng-template pTemplate="filter" let-filter="filterCallback">
+                  <select class="statut-filter" (change)="filter($any($event.target).value || null)">
+                    <option value="">Tous</option>
+                    <option *ngFor="let opt of statutOptions" [value]="opt.value">{{ opt.label }}</option>
+                  </select>
+                </ng-template>
+              </p-columnFilter>
+            </th>
+            <th></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-c>
+          <tr class="clickable-row" (click)="openDetail(c)">
+            <td>
+              <div class="candidat-cell">
+                <strong>{{ c.candidatPrenom }} {{ c.candidatNom }}</strong>
+                <span>{{ c.candidatEmail }}</span>
+              </div>
+            </td>
+            <td>{{ c.etablissement }}</td>
+            <td>{{ c.specialite }}</td>
+            <td>{{ typeStageLabels[c.typeStage] || c.typeStage }}</td>
+            <td>{{ c.dateDebutSouhaitee }} → {{ c.dateFinSouhaitee }}</td>
+            <td><p-tag [value]="statutLabels[c.statut] || c.statut" [severity]="statutSeverity(c.statut)"></p-tag></td>
+            <td>{{ c.dateSoumission | date:'dd/MM/yyyy HH:mm' }}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr><td colspan="7">Aucune candidature.</td></tr>
+        </ng-template>
+      </p-table>
+    </div>
+
+    <div class="planning-card" *ngIf="!loading && view === 'planning'">
+      <app-gantt-chart [candidatures]="candidatures" [includeEnAttente]="true"></app-gantt-chart>
+    </div>
+  </main>
+</div>

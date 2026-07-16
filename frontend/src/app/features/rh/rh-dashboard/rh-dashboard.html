@@ -1,0 +1,52 @@
+<div class="dashboard-layout">
+  <aside class="sidebar rh">
+    <div class="sidebar-header">
+      <h3>BNA Stages</h3>
+      <span class="role-tag">RH</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a routerLink="/rh/dashboard" class="nav-item active">🏠 Tableau de bord</a>
+      <a routerLink="/rh/candidatures" class="nav-item">📋 Candidatures</a>
+      <a routerLink="/rh/users" class="nav-item">👥 Utilisateurs</a>
+      <a routerLink="/profile" class="nav-item">👤 Mon profil</a>
+    </nav>
+    <button class="logout-btn" (click)="logout()">🚪 Déconnexion</button>
+  </aside>
+
+  <main class="main-content">
+    <div class="welcome-card">
+      <h1>Bienvenue, {{ user?.prenom }} {{ user?.nom }} 👋</h1>
+      <p>Espace <strong>Responsable RH</strong> — Gestion des candidatures de stage</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📥</div>
+        <h3>Candidatures reçues</h3>
+        <p class="stat-desc">Consulter toutes les candidatures</p>
+        <a routerLink="/rh/candidatures" class="btn-card">Gérer</a>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <h3>Valider / Refuser</h3>
+        <p class="stat-desc">Traiter les candidatures en attente</p>
+        <a routerLink="/rh/candidatures" class="btn-card">Traiter</a>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <h3>Gestion des comptes</h3>
+        <p class="stat-desc">Gérer les utilisateurs de la plateforme</p>
+        <a routerLink="/rh/users" class="btn-card">Voir</a>
+      </div>
+    </div>
+
+    <div class="planning-widget">
+      <div class="planning-header">
+        <h3>Planning des stages (3 prochains mois)</h3>
+        <a routerLink="/rh/candidatures" class="see-all-link">Voir le planning complet →</a>
+      </div>
+      <div *ngIf="loadingCandidatures" class="loading">Chargement...</div>
+      <app-gantt-chart *ngIf="!loadingCandidatures" [candidatures]="candidatures" [compact]="true"></app-gantt-chart>
+    </div>
+  </main>
+</div>

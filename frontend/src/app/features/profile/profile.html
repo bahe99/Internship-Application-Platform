@@ -1,0 +1,73 @@
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header"><h3>BNA Stages</h3></div>
+    <nav class="sidebar-nav">
+      <a [routerLink]="dashboardRoute" class="nav-item">🏠 Tableau de bord</a>
+      <a routerLink="/profile" class="nav-item active">👤 Mon profil</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <button type="button" class="back-btn" [routerLink]="dashboardRoute" aria-label="Retour au tableau de bord" title="Retour au tableau de bord">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div>
+        <h1 class="page-title">Mon Profil</h1>
+        <p class="page-subtitle">Gérez vos informations personnelles et votre mot de passe</p>
+      </div>
+    </div>
+
+    <div class="profile-grid">
+      <!-- Info Card -->
+      <div class="card" *ngIf="user">
+        <div class="user-avatar">{{ user.prenom[0] }}{{ user.nom[0] }}</div>
+        <h2>{{ user.prenom }} {{ user.nom }}</h2>
+        <p class="user-email">{{ user.email }}</p>
+        <span class="role-badge">{{ user.role }}</span>
+      </div>
+
+      <!-- Edit Profile -->
+      <div class="card form-card">
+        <h3>Modifier le profil</h3>
+        <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nom</mat-label>
+            <input matInput type="text" formControlName="nom" />
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Prénom</mat-label>
+            <input matInput type="text" formControlName="prenom" />
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Téléphone</mat-label>
+            <input matInput type="text" formControlName="telephone" />
+          </mat-form-field>
+          <div class="success-msg" *ngIf="profileSuccess">{{ profileSuccess }}</div>
+          <div class="error-msg" *ngIf="profileError">{{ profileError }}</div>
+          <button mat-flat-button color="primary" type="submit" [disabled]="loading" class="full-width btn-submit">
+            {{ loading ? 'Mise à jour...' : 'Enregistrer' }}
+          </button>
+        </form>
+      </div>
+
+      <!-- Change Password -->
+      <div class="card form-card">
+        <h3>Changer le mot de passe</h3>
+        <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Ancien mot de passe</mat-label>
+            <input matInput type="password" formControlName="oldPassword" />
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nouveau mot de passe</mat-label>
+            <input matInput type="password" formControlName="newPassword" />
+          </mat-form-field>
+          <div class="success-msg" *ngIf="passwordSuccess">{{ passwordSuccess }}</div>
+          <div class="error-msg" *ngIf="passwordError">{{ passwordError }}</div>
+          <button mat-flat-button color="primary" type="submit" class="full-width btn-submit">Changer</button>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>

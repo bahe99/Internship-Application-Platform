@@ -1,0 +1,38 @@
+<div class="auth-page">
+  <app-auth-branding [activeStep]="2"></app-auth-branding>
+
+  <div class="auth-form-panel">
+    <div class="auth-form-wrap">
+      <img class="mobile-logo" src="/images/logo-bna.png" alt="Banque Nationale Agricole" />
+
+      <div class="auth-header">
+        <h2>Connexion</h2>
+        <p>Accédez à votre espace stages BNA</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="votre@email.com" />
+          <mat-icon matSuffix>mail</mat-icon>
+          <mat-error *ngIf="form.get('email')?.invalid">Email invalide</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Mot de passe</mat-label>
+          <input matInput type="password" formControlName="password" placeholder="••••••" />
+          <mat-icon matSuffix>lock</mat-icon>
+          <mat-error *ngIf="form.get('password')?.invalid">Mot de passe requis</mat-error>
+        </mat-form-field>
+
+        <div class="error-msg" *ngIf="error">{{ error }}</div>
+
+        <button mat-flat-button color="primary" type="submit" [disabled]="loading" class="full-width btn-submit">
+          {{ loading ? 'Connexion...' : 'Se connecter' }}
+        </button>
+      </form>
+
+      <p class="auth-link">Pas de compte ? <a routerLink="/register">S'inscrire</a></p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,92 @@
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>BNA Stages</h3>
+      <span class="role-tag">RH</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a routerLink="/rh/dashboard" class="nav-item">🏠 Tableau de bord</a>
+      <a routerLink="/rh/candidatures" class="nav-item active">📋 Candidatures</a>
+      <a routerLink="/rh/users" class="nav-item">👥 Utilisateurs</a>
+      <a routerLink="/profile" class="nav-item">👤 Mon profil</a>
+    </nav>
+    <button class="logout-btn" (click)="logout()">🚪 Déconnexion</button>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <button type="button" class="back-btn" routerLink="/rh/candidatures" aria-label="Retour à la liste" title="Retour à la liste">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+
+      <ng-container *ngIf="!loading && candidature as c; else headerFallback">
+        <div class="candidat-avatar">{{ (c.candidatPrenom || '?').charAt(0) }}{{ (c.candidatNom || '?').charAt(0) }}</div>
+        <div class="header-info">
+          <h1 class="page-title">{{ c.candidatPrenom }} {{ c.candidatNom }}</h1>
+          <p class="page-subtitle">{{ c.candidatEmail }}</p>
+        </div>
+        <p-tag class="status-tag" [value]="statutLabels[c.statut] || c.statut" [severity]="statutSeverity(c.statut)"></p-tag>
+      </ng-container>
+      <ng-template #headerFallback>
+        <div class="header-info">
+          <h1 class="page-title">Détail de la candidature</h1>
+        </div>
+      </ng-template>
+    </div>
+
+    <div *ngIf="loading" class="loading">Chargement...</div>
+    <div *ngIf="error" class="error-msg">{{ error }}</div>
+
+    <ng-container *ngIf="!loading && candidature as c">
+      <div class="card">
+        <h3><mat-icon>badge</mat-icon> Informations</h3>
+        <div class="info-grid">
+          <div class="info-row"><span class="info-label">Établissement</span><span>{{ c.etablissement }}</span></div>
+          <div class="info-row"><span class="info-label">Spécialité</span><span>{{ specialiteLabels[c.specialite] || c.specialite }}</span></div>
+          <div class="info-row"><span class="info-label">Niveau d'études</span><span>{{ niveauEtudesLabels[c.niveauEtudes] || c.niveauEtudes }}</span></div>
+          <div class="info-row"><span class="info-label">Type de stage</span><span>{{ typeStageLabels[c.typeStage] || c.typeStage }}</span></div>
+          <div class="info-row"><span class="info-label">Période souhaitée</span><span>{{ c.dateDebutSouhaitee }} → {{ c.dateFinSouhaitee }}</span></div>
+          <div class="info-row"><span class="info-label">Déposée le</span><span>{{ c.dateSoumission | date:'dd/MM/yyyy HH:mm' }}</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><mat-icon>folder_open</mat-icon> Documents</h3>
+        <div class="documents">
+          <button type="button" class="doc-chip" (click)="downloadCv()">
+            <mat-icon>description</mat-icon>
+            <span class="doc-name">{{ c.nomFichierCv }}</span>
+            <mat-icon class="doc-download">download</mat-icon>
+          </button>
+          <button type="button" class="doc-chip" *ngIf="c.nomFichierLettreMotivation" (click)="downloadLettreMotivation()">
+            <mat-icon>description</mat-icon>
+            <span class="doc-name">{{ c.nomFichierLettreMotivation }}</span>
+            <mat-icon class="doc-download">download</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="card decision-card" [ngClass]="'decision-' + c.statut.toLowerCase()" *ngIf="isStatutFinal(c.statut)">
+        <h3><mat-icon>gavel</mat-icon> Décision</h3>
+        <div class="info-row"><span class="info-label">Traitée par</span><span>{{ c.traitePar }}</span></div>
+        <div class="info-row"><span class="info-label">Le</span><span>{{ c.dateTraitement | date:'dd/MM/yyyy HH:mm' }}</span></div>
+        <div class="info-row" *ngIf="c.motif"><span class="info-label">Motif</span><span>{{ c.motif }}</span></div>
+      </div>
+
+      <div class="actions-card" *ngIf="!isStatutFinal(c.statut)">
+        <span class="actions-label">Décision à prendre sur cette candidature</span>
+        <div class="actions">
+          <button mat-flat-button color="primary" class="btn-action" [disabled]="processing" (click)="confirmValider()">
+            <mat-icon>check_circle</mat-icon> Valider
+          </button>
+          <button mat-flat-button color="warn" class="btn-action" [disabled]="processing" (click)="openRefuserDialog()">
+            <mat-icon>cancel</mat-icon> Refuser
+          </button>
+          <button mat-stroked-button class="btn-action btn-annuler" [disabled]="processing" (click)="openAnnulerDialog()">
+            <mat-icon>block</mat-icon> Annuler
+          </button>
+        </div>
+      </div>
+    </ng-container>
+  </main>
+</div>

@@ -53,9 +53,18 @@ public class Candidature {
     private String nomOriginalLettreMotivation;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "VARCHAR(30)")
     private StatutCandidature statut;
 
     @Column(nullable = false)
     private LocalDateTime dateSoumission;
+
+    @Column(length = 1000)
+    private String motif;
+
+    private LocalDateTime dateTraitement;
+
+    @ManyToOne
+    @JoinColumn(name = "traite_par_id")
+    private User traitePar;
 }

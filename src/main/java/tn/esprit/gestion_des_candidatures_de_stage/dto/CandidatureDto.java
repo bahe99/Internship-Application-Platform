@@ -10,6 +10,9 @@ import java.time.LocalDateTime;
 @Builder
 public class CandidatureDto {
     private Long id;
+    private String candidatNom;
+    private String candidatPrenom;
+    private String candidatEmail;
     private String etablissement;
     private String specialite;
     private String niveauEtudes;
@@ -20,4 +23,7 @@ public class CandidatureDto {
     private String nomFichierLettreMotivation;
     private String statut;
     private LocalDateTime dateSoumission;
+    private String motif;
+    private LocalDateTime dateTraitement;
+    private String traitePar;
 }

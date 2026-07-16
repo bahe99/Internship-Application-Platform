@@ -1,0 +1,4 @@
+<div class="gantt-wrap" [class.compact]="compact">
+  <p-chart *ngIf="hasData" type="bar" [data]="chartData" [options]="chartOptions" [height]="compact ? '260px' : (candidatures.length * 32 + 80) + 'px'"></p-chart>
+  <div class="gantt-empty" *ngIf="!hasData">{{ emptyLabel }}</div>
+</div>

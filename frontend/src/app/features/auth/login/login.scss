@@ -1,0 +1,15 @@
+@use '../../../shared/components/auth-page' as authpage;
+@include authpage.auth-page-layout;
+
+.auth-form-wrap {
+  width: 100%;
+  max-width: 380px;
+}
+
+.auth-header {
+  margin-bottom: 32px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}

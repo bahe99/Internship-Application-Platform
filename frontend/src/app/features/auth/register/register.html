@@ -1,0 +1,54 @@
+<div class="auth-page">
+  <app-auth-branding [activeStep]="1"></app-auth-branding>
+
+  <div class="auth-form-panel">
+    <div class="auth-form-wrap">
+      <img class="mobile-logo" src="/images/logo-bna.png" alt="Banque Nationale Agricole" />
+
+      <div class="auth-header">
+        <h2>Inscription</h2>
+        <p>Créer votre compte candidat</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nom</mat-label>
+            <input matInput type="text" formControlName="nom" placeholder="Votre nom" />
+            <mat-error *ngIf="form.get('nom')?.invalid">Requis</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Prénom</mat-label>
+            <input matInput type="text" formControlName="prenom" placeholder="Votre prénom" />
+            <mat-error *ngIf="form.get('prenom')?.invalid">Requis</mat-error>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="votre@email.com" />
+          <mat-error *ngIf="form.get('email')?.invalid">Email invalide</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Mot de passe</mat-label>
+          <input matInput type="password" formControlName="password" placeholder="Min. 6 caractères" />
+          <mat-error *ngIf="form.get('password')?.invalid">Min. 6 caractères</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Téléphone (optionnel)</mat-label>
+          <input matInput type="text" formControlName="telephone" placeholder="+216 XX XXX XXX" />
+        </mat-form-field>
+
+        <div class="error-msg" *ngIf="error">{{ error }}</div>
+
+        <button mat-flat-button color="primary" type="submit" [disabled]="loading" class="full-width btn-submit">
+          {{ loading ? 'Inscription...' : 'S\'inscrire' }}
+        </button>
+      </form>
+
+      <p class="auth-link">Déjà un compte ? <a routerLink="/login">Se connecter</a></p>
+    </div>
+  </div>
+</div>
