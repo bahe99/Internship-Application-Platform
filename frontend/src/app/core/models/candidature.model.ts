@@ -16,6 +16,11 @@ export interface CandidatureDto {
   motif?: string;
   dateTraitement?: string;
   traitePar?: string;
+  serviceId?: number;
+  serviceNom?: string;
+  responsableServiceNom?: string;
+  encadrantId?: number;
+  encadrantNom?: string;
 }
 
 export interface CandidatureRequest {
@@ -36,6 +41,7 @@ export const STATUT_LABELS: Record<string, string> = {
   EN_ATTENTE: 'En attente',
   EN_COURS_TRAITEMENT: 'En cours de traitement',
   ACCEPTEE: 'Acceptée',
+  AFFECTEE: 'Affectée à un service',
   REFUSEE: 'Refusée',
   ANNULEE: 'Annulée'
 };
@@ -46,6 +52,7 @@ export const STATUT_SEVERITY: Record<string, TagSeverity> = {
   EN_ATTENTE: 'warn',
   EN_COURS_TRAITEMENT: 'info',
   ACCEPTEE: 'success',
+  AFFECTEE: 'info',
   REFUSEE: 'danger',
   ANNULEE: 'secondary'
 };
@@ -55,7 +62,7 @@ export function statutSeverity(statut: string): TagSeverity {
 }
 
 export function isStatutFinal(statut: string): boolean {
-  return statut === 'ACCEPTEE' || statut === 'REFUSEE' || statut === 'ANNULEE';
+  return statut === 'ACCEPTEE' || statut === 'AFFECTEE' || statut === 'REFUSEE' || statut === 'ANNULEE';
 }
 
 export const NIVEAU_ETUDES_LABELS: Record<string, string> = {

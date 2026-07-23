@@ -1,0 +1,73 @@
+.dashboard-layout { display: flex; min-height: 100vh; background: #f5f7fb; }
+.sidebar {
+  width: 240px; background: #7b2d00; color: white; position: fixed; height: 100vh; display: flex; flex-direction: column;
+  .sidebar-header { padding: 24px 20px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    h3 { margin: 0 0 4px; } .role-tag { background: #ff7043; color: white; padding: 2px 8px; border-radius: 12px; font-size: 10px; font-weight: 700; } }
+  .sidebar-nav { flex: 1; padding: 16px 0;
+    .nav-item { display: block; padding: 12px 20px; margin: 2px 10px; border-radius: 8px; color: rgba(255,255,255,0.8); text-decoration: none; font-size: 14px; transition: background .15s, color .15s;
+      &:hover, &.active { background: rgba(255,255,255,0.15); color: white; } } }
+  .logout-btn { margin: 16px; padding: 10px; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; cursor: pointer; font-size: 14px; transition: background .15s;
+    &:hover { background: rgba(255,255,255,0.2); } }
+}
+.main-content { margin-left: 240px; flex: 1; padding: 32px; max-width: 860px; }
+
+.page-header {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap;
+  background: white; border-radius: 12px; padding: 18px 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.back-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 42px; height: 42px; border-radius: 10px; border: 1.5px solid #ddd;
+  background: #f5f7fb; color: #7b2d00; cursor: pointer; transition: background .15s, color .15s, border-color .15s;
+  &:hover { background: #7b2d00; border-color: #7b2d00; color: white; }
+}
+.candidat-avatar {
+  width: 46px; height: 46px; border-radius: 50%; background: #ff7043; color: white;
+  font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(123,45,0,0.3);
+}
+.header-info { flex: 1; min-width: 160px; }
+.page-title { color: #7b2d00; margin: 0; font-size: 22px; font-weight: 700; }
+.page-subtitle { color: #666; margin: 2px 0 0; font-size: 13.5px; }
+
+.loading { color: #666; padding: 20px; }
+.error-msg { background: #fdecea; color: #b3261e; padding: 12px 16px; border-radius: 8px; }
+
+.card {
+  background: white; border-radius: 12px; padding: 24px 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  margin-bottom: 20px;
+  h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 18px; color: #7b2d00; font-size: 15px; font-weight: 700;
+    mat-icon { font-size: 20px; width: 20px; height: 20px; } }
+}
+
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); column-gap: 32px; }
+.info-row {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 10px 0; border-bottom: 1px solid #f5f7fb; font-size: 14px;
+  &:last-of-type { border-bottom: none; }
+  .info-label { color: #888; font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: .4px; }
+  span:last-child { color: #222; font-weight: 600; font-size: 14.5px; }
+}
+
+.documents { display: flex; gap: 12px; flex-wrap: wrap; }
+.doc-chip {
+  display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 10px;
+  border: 1.5px solid #ddd; background: #f5f7fb; color: #7b2d00;
+  cursor: pointer; font-size: 13.5px; font-weight: 600; transition: background .15s, border-color .15s;
+  .doc-name { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .doc-download { color: #888; font-size: 18px; width: 18px; height: 18px; }
+  &:hover { background: white; border-color: #ff7043;
+    .doc-download { color: #ff7043; } }
+}
+
+.affectation-card { border-left: 4px solid #ff7043; background: linear-gradient(to right, #fff4f0, white 12%); }
+.no-encadrant { color: #b3261e; font-style: italic; }
+
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.btn-action { min-width: 160px; }
+.btn-annuler { color: #666 !important; border-color: #ddd !important;
+  &:hover { border-color: #999 !important; } }
+
+:host ::ng-deep {
+  .status-tag .p-tag { font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 20px; }
+}

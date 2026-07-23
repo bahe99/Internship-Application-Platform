@@ -2,9 +2,11 @@
   <aside class="sidebar">
     <div class="sidebar-header"><h3>BNA Stages</h3></div>
     <nav class="sidebar-nav">
-      <a [routerLink]="dashboardRoute" class="nav-item">🏠 Tableau de bord</a>
-      <a routerLink="/profile" class="nav-item active">👤 Mon profil</a>
+      <a *ngFor="let item of navItems" [routerLink]="item.link" class="nav-item" [class.active]="item.link === '/profile'">
+        {{ item.icon }} {{ item.label }}
+      </a>
     </nav>
+    <button class="logout-btn" (click)="logout()">🚪 Déconnexion</button>
   </aside>
 
   <main class="main-content">

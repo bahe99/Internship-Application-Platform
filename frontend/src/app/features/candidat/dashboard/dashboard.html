@@ -8,11 +8,11 @@
       <a routerLink="/dashboard" class="nav-item active">
         <span class="icon">🏠</span> Tableau de bord
       </a>
-      <a routerLink="/profile" class="nav-item">
-        <span class="icon">👤</span> Mon profil
-      </a>
       <a *ngIf="user?.role === 'CANDIDAT'" routerLink="/candidature" class="nav-item">
         <span class="icon">📄</span> Ma candidature
+      </a>
+      <a routerLink="/profile" class="nav-item">
+        <span class="icon">👤</span> Mon profil
       </a>
       <a *ngIf="user?.role === 'RH'" routerLink="/rh/candidatures" class="nav-item">
         <span class="icon">📋</span> Candidatures
@@ -23,6 +23,7 @@
 
   <!-- Main content -->
   <main class="main-content">
+    <app-notification-bell *ngIf="user?.role === 'CANDIDAT'"></app-notification-bell>
     <div class="welcome-card">
       <h1>Bienvenue, {{ user?.prenom }} {{ user?.nom }} 👋</h1>
       <p>Vous êtes connecté en tant que <strong>{{ user?.role }}</strong></p>

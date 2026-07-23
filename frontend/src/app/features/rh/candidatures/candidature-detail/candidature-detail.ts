@@ -1,10 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { CandidatureService } from '../../../../core/services/candidature.service';
 import { AuthService } from '../../../../core/services/auth.service';
+import { ServiceService } from '../../../../core/services/service.service';
 import {
   CandidatureDto,
   STATUT_LABELS,
@@ -14,6 +16,7 @@ import {
   statutSeverity,
   isStatutFinal
 } from '../../../../core/models/candidature.model';
+import { ServiceDto } from '../../../../core/models/service.model';
 import { MaterialModule } from '../../../../shared/material/material.module';
 import { PrimeNgModule } from '../../../../shared/primeng/primeng.module';
 import { MotifDialogComponent } from '../motif-dialog/motif-dialog';
@@ -21,7 +24,7 @@ import { MotifDialogComponent } from '../motif-dialog/motif-dialog';
 @Component({
   selector: 'app-candidature-detail',
   standalone: true,
-  imports: [CommonModule, RouterLink, MaterialModule, PrimeNgModule],
+  imports: [CommonModule, FormsModule, RouterLink, MaterialModule, PrimeNgModule],
   templateUrl: './candidature-detail.html',
   styleUrls: ['./candidature-detail.scss']
 })
@@ -30,6 +33,9 @@ export class CandidatureDetailComponent implements OnInit {
   loading = true;
   error = '';
   processing = false;
+
+  services: ServiceDto[] = [];
+  selectedServiceId: number | null = null;
 
   readonly statutLabels = STATUT_LABELS;
   readonly typeStageLabels = TYPE_STAGE_LABELS;
@@ -42,6 +48,7 @@ export class CandidatureDetailComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private candidatureService: CandidatureService,
+    private serviceService: ServiceService,
     private authService: AuthService,
     private dialog: MatDialog,
     private messageService: MessageService,
@@ -53,6 +60,9 @@ export class CandidatureDetailComponent implements OnInit {
     this.candidatureService.getById(id).subscribe({
       next: (dto) => { this.candidature = dto; this.loading = false; },
       error: () => { this.error = 'Candidature introuvable'; this.loading = false; }
+    });
+    this.serviceService.getAll().subscribe({
+      next: (services) => { this.services = services; }
     });
   }
 
@@ -125,6 +135,59 @@ export class CandidatureDetailComponent implements OnInit {
           this.messageService.add({ severity: 'error', summary: 'Erreur', detail: err.error?.error });
         }
       });
+    });
+  }
+
+  confirmAffecterService(): void {
+    if (!this.candidature || !this.selectedServiceId) return;
+    const service = this.services.find(s => s.id === this.selectedServiceId);
+    this.confirmationService.confirm({
+      message: `Affecter cette candidature au service "${service?.nom}" ?`,
+      header: 'Affecter à un service',
+      icon: 'pi pi-building',
+      accept: () => this.affecterService()
+    });
+  }
+
+  private affecterService(): void {
+    if (!this.candidature || !this.selectedServiceId) return;
+    this.processing = true;
+    this.candidatureService.affecterService(this.candidature.id, this.selectedServiceId).subscribe({
+      next: (dto) => {
+        this.candidature = dto;
+        this.processing = false;
+        this.messageService.add({ severity: 'success', summary: 'Candidature affectée au service' });
+      },
+      error: (err) => {
+        this.processing = false;
+        this.messageService.add({ severity: 'error', summary: 'Erreur', detail: err.error?.error });
+      }
+    });
+  }
+
+  confirmAnnulerAffectationService(): void {
+    if (!this.candidature) return;
+    this.confirmationService.confirm({
+      message: `Annuler l'affectation au service "${this.candidature.serviceNom}" ? La candidature repassera à "Acceptée".`,
+      header: "Annuler l'affectation au service",
+      icon: 'pi pi-exclamation-triangle',
+      accept: () => this.annulerAffectationService()
+    });
+  }
+
+  private annulerAffectationService(): void {
+    if (!this.candidature) return;
+    this.processing = true;
+    this.candidatureService.annulerAffectationService(this.candidature.id).subscribe({
+      next: (dto) => {
+        this.candidature = dto;
+        this.processing = false;
+        this.messageService.add({ severity: 'success', summary: "Affectation au service annulée" });
+      },
+      error: (err) => {
+        this.processing = false;
+        this.messageService.add({ severity: 'error', summary: 'Erreur', detail: err.error?.error });
+      }
     });
   }
 

@@ -8,6 +8,7 @@ import tn.esprit.gestion_des_candidatures_de_stage.dto.UpdateProfileRequest;
 import tn.esprit.gestion_des_candidatures_de_stage.dto.UserDto;
 import tn.esprit.gestion_des_candidatures_de_stage.entity.Role;
 import tn.esprit.gestion_des_candidatures_de_stage.entity.User;
+import tn.esprit.gestion_des_candidatures_de_stage.repository.ServiceRepository;
 import tn.esprit.gestion_des_candidatures_de_stage.repository.UserRepository;
 
 import java.text.Normalizer;
@@ -19,6 +20,7 @@ import java.util.stream.Collectors;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final ServiceRepository serviceRepository;
     private final PasswordEncoder passwordEncoder;
 
     public UserDto getProfile(String email) {
@@ -83,6 +85,31 @@ public class UserService {
         return toDto(user);
     }
 
+    // RH uniquement - rattacher un encadrant à un service
+    public UserDto assignService(Long userId, Long serviceId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        if (user.getRole() != Role.ENCADRANT) {
+            throw new RuntimeException("Seul un encadrant peut être rattaché à un service");
+        }
+        tn.esprit.gestion_des_candidatures_de_stage.entity.Service service = serviceRepository.findById(serviceId)
+                .orElseThrow(() -> new RuntimeException("Service non trouvé"));
+        user.setService(service);
+        userRepository.save(user);
+        return toDto(user);
+    }
+
+    // Responsable de service - liste des encadrants de son service
+    public List<UserDto> getEncadrantsForResponsable(String responsableEmail) {
+        User responsable = userRepository.findByEmail(responsableEmail)
+                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        tn.esprit.gestion_des_candidatures_de_stage.entity.Service service = serviceRepository.findByResponsableId(responsable.getId())
+                .orElseThrow(() -> new RuntimeException("Aucun service ne vous est assigné"));
+        return userRepository.findByServiceIdAndRole(service.getId(), Role.ENCADRANT).stream()
+                .map(this::toDto)
+                .collect(Collectors.toList());
+    }
+
     private String generateStaffEmail(String prenom, Role role) {
         String poste = switch (role) {
             case RH -> "rh";
@@ -109,6 +136,7 @@ public class UserService {
     }
 
     private UserDto toDto(User user) {
+        tn.esprit.gestion_des_candidatures_de_stage.entity.Service service = user.getService();
         return UserDto.builder()
                 .id(user.getId())
                 .nom(user.getNom())
@@ -117,6 +145,8 @@ public class UserService {
                 .telephone(user.getTelephone())
                 .role(user.getRole().name())
                 .enabled(user.isEnabled())
+                .serviceId(service != null ? service.getId() : null)
+                .serviceNom(service != null ? service.getNom() : null)
                 .build();
     }
 }

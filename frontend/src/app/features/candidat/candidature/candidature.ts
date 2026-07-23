@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FileSelectEvent } from 'primeng/fileupload';
 import { CandidatureService } from '../../../core/services/candidature.service';
+import { AuthService } from '../../../core/services/auth.service';
 import {
   CandidatureDto,
   TYPE_STAGE_LABELS,
@@ -15,6 +16,7 @@ import {
 } from '../../../core/models/candidature.model';
 import { MaterialModule } from '../../../shared/material/material.module';
 import { PrimeNgModule } from '../../../shared/primeng/primeng.module';
+import { NotificationBellComponent } from '../../../shared/components/notification-bell/notification-bell';
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
@@ -38,7 +40,7 @@ function toIsoDate(value: Date | string): string {
 @Component({
   selector: 'app-candidature',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, MaterialModule, PrimeNgModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, MaterialModule, PrimeNgModule, NotificationBellComponent],
   templateUrl: './candidature.html',
   styleUrls: ['./candidature.scss']
 })
@@ -62,7 +64,7 @@ export class CandidatureComponent implements OnInit {
   readonly specialiteOptions = labelsToOptions(SPECIALITE_LABELS);
   readonly statutSeverity = statutSeverity;
 
-  constructor(private fb: FormBuilder, private candidatureService: CandidatureService) {
+  constructor(private fb: FormBuilder, private candidatureService: CandidatureService, private authService: AuthService) {
     this.form = this.fb.group({
       etablissement: ['', Validators.required],
       specialite: ['', Validators.required],
@@ -141,5 +143,9 @@ export class CandidatureComponent implements OnInit {
         this.error = err.error?.error || 'Erreur lors du dépôt de la candidature';
       }
     });
+  }
+
+  logout(): void {
+    this.authService.logout();
   }
 }

@@ -3,13 +3,16 @@
   width: 240px; background: #1a3c5e; color: white;
   position: fixed; height: 100vh; display: flex; flex-direction: column;
   .sidebar-header { padding: 24px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); h3 { margin: 0; } }
-  .sidebar-nav { padding: 16px 0;
+  .sidebar-nav { flex: 1; padding: 16px 0;
     .nav-item { display: block; padding: 12px 20px; color: rgba(255,255,255,0.8); text-decoration: none; font-size: 14px;
       &:hover, &.active { background: rgba(255,255,255,0.1); color: white; } }
   }
+  .logout-btn { margin: 16px; padding: 10px; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; cursor: pointer; font-size: 14px;
+    &:hover { background: rgba(255,255,255,0.2); } }
 }
 .main-content { margin-left: 240px; flex: 1; padding: 32px; max-width: 760px; }
 .page-title { color: #1a3c5e; margin: 0 0 24px; font-size: 26px; }
+app-notification-bell { color: #1a3c5e; }
 
 .card {
   background: white; border-radius: 12px; padding: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);

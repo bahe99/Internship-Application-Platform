@@ -1,0 +1,18 @@
+<h2 mat-dialog-title>Affecter {{ data.candidature.candidatPrenom }} {{ data.candidature.candidatNom }} à un encadrant</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-dialog-content>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Encadrant</mat-label>
+      <mat-select formControlName="encadrantId">
+        <mat-option *ngFor="let e of data.encadrants" [value]="e.id">{{ e.prenom }} {{ e.nom }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <p class="hint" *ngIf="!data.encadrants.length">Aucun encadrant n'est rattaché à votre service — contactez RH.</p>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Annuler</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">Affecter</button>
+  </mat-dialog-actions>
+</form>

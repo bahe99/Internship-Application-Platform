@@ -14,6 +14,7 @@ import tn.esprit.gestion_des_candidatures_de_stage.entity.StatutCandidature;
 import tn.esprit.gestion_des_candidatures_de_stage.entity.TypeStage;
 import tn.esprit.gestion_des_candidatures_de_stage.entity.User;
 import tn.esprit.gestion_des_candidatures_de_stage.repository.CandidatureRepository;
+import tn.esprit.gestion_des_candidatures_de_stage.repository.ServiceRepository;
 import tn.esprit.gestion_des_candidatures_de_stage.repository.UserRepository;
 
 import java.time.LocalDateTime;
@@ -26,7 +27,9 @@ public class CandidatureService {
 
     private final CandidatureRepository candidatureRepository;
     private final UserRepository userRepository;
+    private final ServiceRepository serviceRepository;
     private final FileStorageService fileStorageService;
+    private final NotificationService notificationService;
 
     public CandidatureDto submit(String email, CandidatureRequest request, MultipartFile cv, MultipartFile lettreMotivation) {
         User candidat = userRepository.findByEmail(email)
@@ -101,8 +104,28 @@ public class CandidatureService {
                 .toList();
     }
 
-    public CandidatureDto getById(Long id) {
-        return toDto(findByIdOrThrow(id));
+    public List<CandidatureDto> getAllForResponsable(String responsableEmail) {
+        User responsable = userRepository.findByEmail(responsableEmail)
+                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        tn.esprit.gestion_des_candidatures_de_stage.entity.Service service = serviceRepository.findByResponsableId(responsable.getId())
+                .orElseThrow(() -> new RuntimeException("Aucun service ne vous est assigné"));
+        return candidatureRepository.findAllByServiceIdOrderByDateSoumissionDesc(service.getId()).stream()
+                .map(this::toDto)
+                .toList();
+    }
+
+    public List<CandidatureDto> getAllForEncadrant(String encadrantEmail) {
+        User encadrant = userRepository.findByEmail(encadrantEmail)
+                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        return candidatureRepository.findAllByEncadrantIdOrderByDateSoumissionDesc(encadrant.getId()).stream()
+                .map(this::toDto)
+                .toList();
+    }
+
+    public CandidatureDto getById(Long id, String requesterEmail) {
+        Candidature candidature = findByIdOrThrow(id);
+        ensureAccessAllowed(candidature, requesterEmail);
+        return toDto(candidature);
     }
 
     public CandidatureDto valider(Long id, String rhEmail) {
@@ -115,6 +138,7 @@ public class CandidatureService {
         candidature.setDateTraitement(LocalDateTime.now());
         candidature.setTraitePar(rh);
         candidatureRepository.save(candidature);
+        notificationService.notifier(candidature.getCandidat(), "Votre candidature a été validée.");
         return toDto(candidature);
     }
 
@@ -131,6 +155,7 @@ public class CandidatureService {
         candidature.setDateTraitement(LocalDateTime.now());
         candidature.setTraitePar(rh);
         candidatureRepository.save(candidature);
+        notificationService.notifier(candidature.getCandidat(), "Votre candidature a été refusée. Motif : " + motif);
         return toDto(candidature);
     }
 
@@ -144,6 +169,89 @@ public class CandidatureService {
         candidature.setDateTraitement(LocalDateTime.now());
         candidature.setTraitePar(rh);
         candidatureRepository.save(candidature);
+        String messageAnnulation = "Votre candidature a été annulée." + (motif != null && !motif.isBlank() ? " Motif : " + motif : "");
+        notificationService.notifier(candidature.getCandidat(), messageAnnulation);
+        return toDto(candidature);
+    }
+
+    public CandidatureDto affecterService(Long id, Long serviceId, String rhEmail) {
+        Candidature candidature = findByIdOrThrow(id);
+        if (candidature.getStatut() != StatutCandidature.ACCEPTEE) {
+            throw new RuntimeException("La candidature doit être validée avant d'être affectée à un service");
+        }
+        tn.esprit.gestion_des_candidatures_de_stage.entity.Service service = serviceRepository.findById(serviceId)
+                .orElseThrow(() -> new RuntimeException("Service non trouvé"));
+        User rh = userRepository.findByEmail(rhEmail)
+                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        candidature.setService(service);
+        candidature.setStatut(StatutCandidature.AFFECTEE);
+        candidature.setDateTraitement(LocalDateTime.now());
+        candidature.setTraitePar(rh);
+        candidatureRepository.save(candidature);
+        notificationService.notifier(candidature.getCandidat(), "Votre candidature a été affectée au service " + service.getNom() + ".");
+        return toDto(candidature);
+    }
+
+    public CandidatureDto affecterEncadrant(Long id, Long encadrantId, String responsableEmail) {
+        Candidature candidature = findByIdOrThrow(id);
+        if (candidature.getStatut() != StatutCandidature.AFFECTEE || candidature.getService() == null) {
+            throw new RuntimeException("La candidature doit d'abord être affectée à un service");
+        }
+        User responsable = userRepository.findByEmail(responsableEmail)
+                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        User serviceResponsable = candidature.getService().getResponsable();
+        if (serviceResponsable == null || !serviceResponsable.getId().equals(responsable.getId())) {
+            throw new RuntimeException("Vous n'êtes pas responsable du service de cette candidature");
+        }
+        User encadrant = userRepository.findById(encadrantId)
+                .orElseThrow(() -> new RuntimeException("Encadrant non trouvé"));
+        if (encadrant.getRole() != Role.ENCADRANT
+                || encadrant.getService() == null
+                || !encadrant.getService().getId().equals(candidature.getService().getId())) {
+            throw new RuntimeException("Cet encadrant n'appartient pas à ce service");
+        }
+        candidature.setEncadrant(encadrant);
+        candidature.setDateTraitement(LocalDateTime.now());
+        candidature.setTraitePar(responsable);
+        candidatureRepository.save(candidature);
+        notificationService.notifier(candidature.getCandidat(),
+                "Un encadrant (" + encadrant.getPrenom() + " " + encadrant.getNom() + ") vous a été affecté.");
+        return toDto(candidature);
+    }
+
+    public CandidatureDto annulerAffectationService(Long id, String rhEmail) {
+        Candidature candidature = findByIdOrThrow(id);
+        if (candidature.getStatut() != StatutCandidature.AFFECTEE) {
+            throw new RuntimeException("Cette candidature n'est pas affectée à un service");
+        }
+        User rh = userRepository.findByEmail(rhEmail)
+                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        candidature.setStatut(StatutCandidature.ACCEPTEE);
+        candidature.setService(null);
+        candidature.setEncadrant(null);
+        candidature.setDateTraitement(LocalDateTime.now());
+        candidature.setTraitePar(rh);
+        candidatureRepository.save(candidature);
+        notificationService.notifier(candidature.getCandidat(), "L'affectation de votre candidature au service a été annulée.");
+        return toDto(candidature);
+    }
+
+    public CandidatureDto annulerAffectationEncadrant(Long id, String responsableEmail) {
+        Candidature candidature = findByIdOrThrow(id);
+        if (candidature.getStatut() != StatutCandidature.AFFECTEE || candidature.getEncadrant() == null) {
+            throw new RuntimeException("Aucun encadrant n'est affecté à cette candidature");
+        }
+        User responsable = userRepository.findByEmail(responsableEmail)
+                .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
+        User serviceResponsable = candidature.getService() != null ? candidature.getService().getResponsable() : null;
+        if (serviceResponsable == null || !serviceResponsable.getId().equals(responsable.getId())) {
+            throw new RuntimeException("Vous n'êtes pas responsable du service de cette candidature");
+        }
+        candidature.setEncadrant(null);
+        candidature.setDateTraitement(LocalDateTime.now());
+        candidature.setTraitePar(responsable);
+        candidatureRepository.save(candidature);
+        notificationService.notifier(candidature.getCandidat(), "L'affectation à votre encadrant a été annulée.");
         return toDto(candidature);
     }
 
@@ -178,7 +286,12 @@ public class CandidatureService {
         User requester = userRepository.findByEmail(requesterEmail)
                 .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
         boolean isOwner = candidature.getCandidat().getId().equals(requester.getId());
-        if (requester.getRole() != Role.RH && !isOwner) {
+        boolean isResponsableOfService = candidature.getService() != null
+                && candidature.getService().getResponsable() != null
+                && candidature.getService().getResponsable().getId().equals(requester.getId());
+        boolean isAssignedEncadrant = candidature.getEncadrant() != null
+                && candidature.getEncadrant().getId().equals(requester.getId());
+        if (requester.getRole() != Role.RH && !isOwner && !isResponsableOfService && !isAssignedEncadrant) {
             throw new RuntimeException("Accès refusé");
         }
     }
@@ -203,6 +316,15 @@ public class CandidatureService {
                 .dateTraitement(candidature.getDateTraitement())
                 .traitePar(candidature.getTraitePar() != null
                         ? candidature.getTraitePar().getPrenom() + " " + candidature.getTraitePar().getNom()
+                        : null)
+                .serviceId(candidature.getService() != null ? candidature.getService().getId() : null)
+                .serviceNom(candidature.getService() != null ? candidature.getService().getNom() : null)
+                .responsableServiceNom(candidature.getService() != null && candidature.getService().getResponsable() != null
+                        ? candidature.getService().getResponsable().getPrenom() + " " + candidature.getService().getResponsable().getNom()
+                        : null)
+                .encadrantId(candidature.getEncadrant() != null ? candidature.getEncadrant().getId() : null)
+                .encadrantNom(candidature.getEncadrant() != null
+                        ? candidature.getEncadrant().getPrenom() + " " + candidature.getEncadrant().getNom()
                         : null)
                 .build();
     }

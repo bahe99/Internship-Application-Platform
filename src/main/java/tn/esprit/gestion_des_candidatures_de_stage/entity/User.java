@@ -40,6 +40,10 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private boolean enabled = true;
 
+    @ManyToOne
+    @JoinColumn(name = "service_id")
+    private Service service;
+
     // UserDetails methods
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

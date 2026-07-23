@@ -7,6 +7,7 @@
     <nav class="sidebar-nav">
       <a routerLink="/rh/dashboard" class="nav-item">🏠 Tableau de bord</a>
       <a routerLink="/rh/candidatures" class="nav-item">📋 Candidatures</a>
+      <a routerLink="/rh/services" class="nav-item">🏢 Services</a>
       <a routerLink="/rh/users" class="nav-item active">👥 Utilisateurs</a>
       <a routerLink="/profile" class="nav-item">👤 Mon profil</a>
     </nav>
@@ -46,6 +47,7 @@
             <th pSortableColumn="email">Email <p-sortIcon field="email"></p-sortIcon></th>
             <th>Téléphone</th>
             <th pSortableColumn="role">Rôle <p-sortIcon field="role"></p-sortIcon></th>
+            <th>Service</th>
             <th>Statut</th>
             <th>Actions</th>
           </tr>
@@ -56,17 +58,22 @@
             <td>{{ user.email }}</td>
             <td>{{ user.telephone || '—' }}</td>
             <td><p-tag [value]="user.role" severity="info"></p-tag></td>
+            <td>{{ user.role === 'ENCADRANT' ? (user.serviceNom || '—') : '—' }}</td>
             <td><p-tag [value]="user.enabled ? 'Actif' : 'Désactivé'" [severity]="user.enabled ? 'success' : 'danger'"></p-tag></td>
             <td>
               <button mat-stroked-button [color]="user.enabled ? 'warn' : 'primary'" (click)="confirmToggleStatus(user)">
                 <mat-icon>{{ user.enabled ? 'block' : 'check_circle' }}</mat-icon>
                 {{ user.enabled ? 'Désactiver' : 'Activer' }}
               </button>
+              <button mat-stroked-button *ngIf="user.role === 'ENCADRANT'" (click)="openAssignServiceDialog(user)">
+                <mat-icon>business</mat-icon>
+                Affecter à un service
+              </button>
             </td>
           </tr>
         </ng-template>
         <ng-template pTemplate="emptymessage">
-          <tr><td colspan="6">Aucun utilisateur.</td></tr>
+          <tr><td colspan="7">Aucun utilisateur.</td></tr>
         </ng-template>
       </p-table>
     </div>

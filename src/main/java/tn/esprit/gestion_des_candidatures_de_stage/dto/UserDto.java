@@ -13,4 +13,6 @@ public class UserDto {
     private String telephone;
     private String role;
     private boolean enabled;
+    private Long serviceId;
+    private String serviceNom;
 }

@@ -62,16 +62,21 @@
 
 .decision-card {
   border-left: 4px solid var(--border-color-alt);
+  .btn-annuler { margin-top: 14px; }
   &.decision-acceptee { border-left-color: var(--color-success); background: linear-gradient(to right, var(--color-success-bg), white 12%); }
   &.decision-refusee { border-left-color: var(--color-error); background: linear-gradient(to right, var(--color-error-bg), white 12%); }
   &.decision-annulee { border-left-color: var(--text-muted); background: linear-gradient(to right, var(--bg-panel), white 12%); }
+  &.decision-affectee { border-left-color: var(--bna-green-primary); background: linear-gradient(to right, var(--bg-app), white 12%); }
 }
 
 .actions-card {
   background: white; border-radius: 12px; padding: 20px 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  margin-bottom: 20px;
 }
 .actions-label { display: block; color: var(--text-secondary); font-size: 13px; font-weight: 600; margin-bottom: 14px; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.affect-service-actions { align-items: center; }
+.service-select { width: 260px; margin-bottom: -1.25em; }
 .btn-action { min-width: 140px; }
 .btn-annuler { color: var(--text-secondary) !important; border-color: var(--border-color-alt) !important;
   &:hover { border-color: var(--text-secondary) !important; } }

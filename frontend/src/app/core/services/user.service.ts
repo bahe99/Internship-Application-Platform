@@ -32,4 +32,12 @@ export class UserService {
   createStaffUser(payload: CreateStaffUserRequest): Observable<UserDto> {
     return this.http.post<UserDto>(`${this.apiUrl}/staff`, payload);
   }
+
+  assignService(userId: number, serviceId: number): Observable<UserDto> {
+    return this.http.put<UserDto>(`${this.apiUrl}/${userId}/service`, { serviceId });
+  }
+
+  getEncadrantsForMyService(): Observable<UserDto[]> {
+    return this.http.get<UserDto[]>(`${this.apiUrl}/encadrants`);
+  }
 }

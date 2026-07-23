@@ -8,6 +8,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.gestion_des_candidatures_de_stage.dto.AffectationUserServiceRequest;
 import tn.esprit.gestion_des_candidatures_de_stage.dto.CreateStaffUserRequest;
 import tn.esprit.gestion_des_candidatures_de_stage.dto.UpdateProfileRequest;
 import tn.esprit.gestion_des_candidatures_de_stage.dto.UserDto;
@@ -71,5 +72,19 @@ public class UserController {
     @PreAuthorize("hasRole('RH')")
     public ResponseEntity<UserDto> createStaffUser(@Valid @RequestBody CreateStaffUserRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(userService.createStaffUser(request));
+    }
+
+    // RH uniquement - rattacher un encadrant à un service
+    @PutMapping("/{id}/service")
+    @PreAuthorize("hasRole('RH')")
+    public ResponseEntity<UserDto> assignService(@PathVariable Long id, @Valid @RequestBody AffectationUserServiceRequest request) {
+        return ResponseEntity.ok(userService.assignService(id, request.getServiceId()));
+    }
+
+    // Responsable de service - liste des encadrants de son service
+    @GetMapping("/encadrants")
+    @PreAuthorize("hasRole('RESPONSABLE_SERVICE')")
+    public ResponseEntity<List<UserDto>> getEncadrants(@AuthenticationPrincipal UserDetails userDetails) {
+        return ResponseEntity.ok(userService.getEncadrantsForResponsable(userDetails.getUsername()));
     }
 }

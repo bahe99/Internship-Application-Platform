@@ -26,4 +26,9 @@ public class CandidatureDto {
     private String motif;
     private LocalDateTime dateTraitement;
     private String traitePar;
+    private Long serviceId;
+    private String serviceNom;
+    private String responsableServiceNom;
+    private Long encadrantId;
+    private String encadrantNom;
 }

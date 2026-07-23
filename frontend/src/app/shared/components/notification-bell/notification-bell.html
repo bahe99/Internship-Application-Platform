@@ -1,0 +1,31 @@
+<button mat-icon-button class="bell-btn" [matMenuTriggerFor]="menu" (menuOpened)="onMenuOpened()" aria-label="Notifications">
+  <mat-icon>notifications</mat-icon>
+  <p-badge *ngIf="unreadCount > 0" [value]="unreadCount" severity="danger" class="bell-badge"></p-badge>
+</button>
+
+<mat-menu #menu="matMenu" class="notif-menu" xPosition="before">
+  <div class="notif-panel">
+    <div class="notif-panel-header">
+      <span class="notif-title">🔔 Notifications</span>
+      <span class="notif-count" *ngIf="notifications.length">{{ notifications.length }}</span>
+    </div>
+
+    <div class="notif-empty" *ngIf="notifications.length === 0">
+      <mat-icon>notifications_none</mat-icon>
+      <p>Aucune notification pour le moment</p>
+    </div>
+
+    <div class="notif-list" *ngIf="notifications.length > 0">
+      <div class="notif-item" [class]="typeOf(n.message)" [class.unread]="unreadIds.has(n.id)" *ngFor="let n of notifications">
+        <div class="notif-icon">
+          <mat-icon>{{ iconOf(n.message) }}</mat-icon>
+        </div>
+        <div class="notif-body">
+          <p class="notif-message">{{ n.message }}</p>
+          <span class="notif-date">{{ n.dateCreation | date:'dd/MM/yyyy à HH:mm' }}</span>
+        </div>
+        <span class="notif-dot" *ngIf="unreadIds.has(n.id)"></span>
+      </div>
+    </div>
+  </div>
+</mat-menu>

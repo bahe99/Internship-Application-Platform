@@ -3,12 +3,14 @@
     <div class="sidebar-header"><h3>BNA Stages</h3></div>
     <nav class="sidebar-nav">
       <a routerLink="/dashboard" class="nav-item">🏠 Tableau de bord</a>
-      <a routerLink="/profile" class="nav-item">👤 Mon profil</a>
       <a routerLink="/candidature" class="nav-item active">📄 Ma candidature</a>
+      <a routerLink="/profile" class="nav-item">👤 Mon profil</a>
     </nav>
+    <button class="logout-btn" (click)="logout()">🚪 Déconnexion</button>
   </aside>
 
   <main class="main-content">
+    <app-notification-bell></app-notification-bell>
     <h1 class="page-title">Ma Candidature</h1>
 
     <div class="card" *ngIf="loadingInitial">

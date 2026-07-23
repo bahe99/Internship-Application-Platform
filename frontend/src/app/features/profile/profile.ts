@@ -14,6 +14,37 @@ const DASHBOARD_ROUTE_BY_ROLE: Record<string, string> = {
   ENCADRANT: '/encadrant/dashboard'
 };
 
+interface NavItem {
+  icon: string;
+  label: string;
+  link: string;
+}
+
+const NAV_ITEMS_BY_ROLE: Record<string, NavItem[]> = {
+  CANDIDAT: [
+    { icon: '🏠', label: 'Tableau de bord', link: '/dashboard' },
+    { icon: '📄', label: 'Ma candidature', link: '/candidature' },
+    { icon: '👤', label: 'Mon profil', link: '/profile' }
+  ],
+  RH: [
+    { icon: '🏠', label: 'Tableau de bord', link: '/rh/dashboard' },
+    { icon: '📋', label: 'Candidatures', link: '/rh/candidatures' },
+    { icon: '🏢', label: 'Services', link: '/rh/services' },
+    { icon: '👥', label: 'Utilisateurs', link: '/rh/users' },
+    { icon: '👤', label: 'Mon profil', link: '/profile' }
+  ],
+  RESPONSABLE_SERVICE: [
+    { icon: '🏠', label: 'Tableau de bord', link: '/service/dashboard' },
+    { icon: '📋', label: 'Candidatures affectées', link: '/service/candidatures' },
+    { icon: '👤', label: 'Mon profil', link: '/profile' }
+  ],
+  ENCADRANT: [
+    { icon: '🏠', label: 'Tableau de bord', link: '/encadrant/dashboard' },
+    { icon: '🎓', label: 'Mes stagiaires', link: '/encadrant/stagiaires' },
+    { icon: '👤', label: 'Mon profil', link: '/profile' }
+  ]
+};
+
 @Component({
   selector: 'app-profile',
   standalone: true,
@@ -31,6 +62,7 @@ export class ProfileComponent implements OnInit {
   passwordError = '';
   loading = false;
   dashboardRoute = '/login';
+  navItems: NavItem[] = [];
 
   constructor(private fb: FormBuilder, private userService: UserService, private authService: AuthService) {
     this.profileForm = this.fb.group({
@@ -44,6 +76,11 @@ export class ProfileComponent implements OnInit {
     });
     const role = this.authService.getCurrentUser()?.role;
     this.dashboardRoute = (role && DASHBOARD_ROUTE_BY_ROLE[role]) || '/login';
+    this.navItems = (role && NAV_ITEMS_BY_ROLE[role]) || [];
+  }
+
+  logout(): void {
+    this.authService.logout();
   }
 
   ngOnInit(): void {

@@ -1,0 +1,73 @@
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>BNA Stages</h3>
+      <span class="role-tag">RH</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a routerLink="/rh/dashboard" class="nav-item">🏠 Tableau de bord</a>
+      <a routerLink="/rh/candidatures" class="nav-item">📋 Candidatures</a>
+      <a routerLink="/rh/services" class="nav-item active">🏢 Services</a>
+      <a routerLink="/rh/users" class="nav-item">👥 Utilisateurs</a>
+      <a routerLink="/profile" class="nav-item">👤 Mon profil</a>
+    </nav>
+    <button class="logout-btn" (click)="logout()">🚪 Déconnexion</button>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div class="header-left">
+        <button type="button" class="back-btn" routerLink="/rh/dashboard" aria-label="Retour au tableau de bord" title="Retour au tableau de bord">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+        <div>
+          <h1 class="page-title">Gestion des Services</h1>
+          <p class="page-subtitle">Créez les services de la banque et désignez leur responsable</p>
+        </div>
+      </div>
+      <button mat-flat-button color="primary" class="btn-create" (click)="openCreateDialog()">
+        <mat-icon>add</mat-icon>
+        Créer un service
+      </button>
+    </div>
+
+    <div *ngIf="loading" class="loading">Chargement...</div>
+    <div *ngIf="error" class="error-msg">{{ error }}</div>
+
+    <div class="table-card" *ngIf="!loading">
+      <p-table [value]="services" [paginator]="true" [rows]="10" [globalFilterFields]="['nom','description','responsableNom']" #dt>
+        <ng-template pTemplate="caption">
+          <div class="table-caption">
+            <input type="text" class="search-input" placeholder="Rechercher un service..." (input)="dt.filterGlobal($any($event.target).value, 'contains')" />
+          </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th pSortableColumn="nom">Nom <p-sortIcon field="nom"></p-sortIcon></th>
+            <th>Description</th>
+            <th>Responsable</th>
+            <th>Actions</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-service>
+          <tr>
+            <td>{{ service.nom }}</td>
+            <td>{{ service.description || '—' }}</td>
+            <td>{{ service.responsableNom || '—' }}</td>
+            <td>
+              <button mat-stroked-button (click)="openEditDialog(service)">
+                <mat-icon>edit</mat-icon> Modifier
+              </button>
+              <button mat-stroked-button color="warn" (click)="confirmDelete(service)">
+                <mat-icon>delete</mat-icon> Supprimer
+              </button>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr><td colspan="4">Aucun service.</td></tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </main>
+</div>

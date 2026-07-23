@@ -37,6 +37,30 @@ export class CandidatureService {
     return this.http.put<CandidatureDto>(`${this.apiUrl}/${id}/annuler`, { motif: motif ?? '' });
   }
 
+  affecterService(id: number, serviceId: number): Observable<CandidatureDto> {
+    return this.http.put<CandidatureDto>(`${this.apiUrl}/${id}/affecter-service`, { serviceId });
+  }
+
+  getAllForResponsable(): Observable<CandidatureDto[]> {
+    return this.http.get<CandidatureDto[]>(`${this.apiUrl}/mon-service`);
+  }
+
+  getAllForEncadrant(): Observable<CandidatureDto[]> {
+    return this.http.get<CandidatureDto[]>(`${this.apiUrl}/mes-stagiaires`);
+  }
+
+  affecterEncadrant(id: number, encadrantId: number): Observable<CandidatureDto> {
+    return this.http.put<CandidatureDto>(`${this.apiUrl}/${id}/affecter-encadrant`, { encadrantId });
+  }
+
+  annulerAffectationService(id: number): Observable<CandidatureDto> {
+    return this.http.put<CandidatureDto>(`${this.apiUrl}/${id}/annuler-affectation-service`, {});
+  }
+
+  annulerAffectationEncadrant(id: number): Observable<CandidatureDto> {
+    return this.http.put<CandidatureDto>(`${this.apiUrl}/${id}/annuler-affectation-encadrant`, {});
+  }
+
   downloadCv(id: number): Observable<Blob> {
     return this.http.get(`${this.apiUrl}/${id}/cv`, { responseType: 'blob' });
   }

@@ -42,6 +42,7 @@ public class AuthService {
 
         return AuthResponse.builder()
                 .token(token)
+                .id(user.getId())
                 .email(user.getEmail())
                 .nom(user.getNom())
                 .prenom(user.getPrenom())
@@ -61,6 +62,7 @@ public class AuthService {
 
         return AuthResponse.builder()
                 .token(token)
+                .id(user.getId())
                 .email(user.getEmail())
                 .nom(user.getNom())
                 .prenom(user.getPrenom())

@@ -11,6 +11,7 @@ Chart.register(annotationPlugin);
 
 const STATUT_COLOR: Record<string, string> = {
   ACCEPTEE: '#1f8a44',
+  AFFECTEE: '#2e6da4',
   EN_ATTENTE: '#f5b942',
   EN_COURS_TRAITEMENT: '#3ea3c4',
 };
@@ -34,8 +35,8 @@ export class GanttChartComponent implements OnChanges {
 
   ngOnChanges(): void {
     const statutsInclus = this.includeEnAttente
-      ? ['ACCEPTEE', 'EN_ATTENTE', 'EN_COURS_TRAITEMENT']
-      : ['ACCEPTEE'];
+      ? ['ACCEPTEE', 'AFFECTEE', 'EN_ATTENTE', 'EN_COURS_TRAITEMENT']
+      : ['ACCEPTEE', 'AFFECTEE'];
 
     const rows = (this.candidatures || [])
       .filter(c => statutsInclus.includes(c.statut))
@@ -83,7 +84,14 @@ export class GanttChartComponent implements OnChanges {
             label: (ctx: any) => {
               const c = rows[ctx.dataIndex];
               const label = STATUT_LABELS[c.statut] || c.statut;
-              return `${c.dateDebutSouhaitee} → ${c.dateFinSouhaitee} (${label})`;
+              const lines = [`📅 ${c.dateDebutSouhaitee} → ${c.dateFinSouhaitee} (${label})`];
+              if (c.serviceNom) {
+                lines.push(`🏢 Service : ${c.serviceNom}${c.responsableServiceNom ? ` — Resp. ${c.responsableServiceNom}` : ''}`);
+              }
+              if (c.encadrantNom) {
+                lines.push(`🎓 Encadrant : ${c.encadrantNom}`);
+              }
+              return lines;
             }
           }
         },

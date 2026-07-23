@@ -1,5 +1,6 @@
 export interface AuthResponse {
   token: string;
+  id: number;
   email: string;
   nom: string;
   prenom: string;
@@ -27,6 +28,8 @@ export interface UserDto {
   telephone?: string;
   role: string;
   enabled?: boolean;
+  serviceId?: number;
+  serviceNom?: string;
 }
 
 export interface CreateStaffUserRequest {

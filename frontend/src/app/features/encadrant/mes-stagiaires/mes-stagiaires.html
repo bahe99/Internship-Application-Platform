@@ -1,0 +1,66 @@
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>BNA Stages</h3>
+      <span class="role-tag">ENCADRANT</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a routerLink="/encadrant/dashboard" class="nav-item">🏠 Tableau de bord</a>
+      <a routerLink="/encadrant/stagiaires" class="nav-item active">🎓 Mes stagiaires</a>
+      <a routerLink="/profile" class="nav-item">👤 Mon profil</a>
+    </nav>
+    <button class="logout-btn" (click)="logout()">🚪 Déconnexion</button>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Mes stagiaires</h1>
+        <p class="page-subtitle">Liste des stagiaires qui vous sont affectés</p>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="loading">Chargement...</div>
+    <div *ngIf="error" class="error-msg">{{ error }}</div>
+
+    <div class="table-card" *ngIf="!loading">
+      <p-table [value]="stagiaires" [paginator]="true" [rows]="10" dataKey="id"
+               [globalFilterFields]="['candidatNom','candidatPrenom','candidatEmail']" #dt>
+        <ng-template pTemplate="caption">
+          <div class="table-caption">
+            <input type="text" class="search-input" placeholder="Rechercher un stagiaire..."
+                   (input)="dt.filterGlobal($any($event.target).value, 'contains')" />
+          </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Stagiaire</th>
+            <th>Spécialité</th>
+            <th>Niveau</th>
+            <th>Type de stage</th>
+            <th>Période</th>
+            <th>Service</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-c>
+          <tr class="clickable-row" (click)="openDetail(c)">
+            <td>
+              <div class="candidat-cell">
+                <strong>{{ c.candidatPrenom }} {{ c.candidatNom }}</strong>
+                <span>{{ c.candidatEmail }}</span>
+              </div>
+            </td>
+            <td>{{ specialiteLabels[c.specialite] || c.specialite }}</td>
+            <td>{{ niveauEtudesLabels[c.niveauEtudes] || c.niveauEtudes }}</td>
+            <td>{{ typeStageLabels[c.typeStage] || c.typeStage }}</td>
+            <td>{{ c.dateDebutSouhaitee }} → {{ c.dateFinSouhaitee }}</td>
+            <td>{{ c.serviceNom }}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr><td colspan="6">Aucun stagiaire ne vous est affecté pour le moment.</td></tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </main>
+</div>

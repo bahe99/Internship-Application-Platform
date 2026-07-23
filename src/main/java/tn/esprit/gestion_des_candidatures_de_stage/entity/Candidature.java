@@ -67,4 +67,12 @@ public class Candidature {
     @ManyToOne
     @JoinColumn(name = "traite_par_id")
     private User traitePar;
+
+    @ManyToOne
+    @JoinColumn(name = "service_id")
+    private Service service;
+
+    @ManyToOne
+    @JoinColumn(name = "encadrant_id")
+    private User encadrant;
 }
